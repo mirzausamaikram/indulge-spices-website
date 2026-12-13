@@ -92,4 +92,5 @@
       .deal-card { padding: 40px 24px; }
       .menu-category { grid-template-columns: minmax(0, 1fr); }
       .deal-poster { max-height: 240px; }
+      .footer-section .wow { visibility: visible !important; }
     }
