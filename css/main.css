@@ -2305,13 +2305,9 @@ input.main-search-input::placeholder {
   font-weight: 700;
 }
 
-.mean-container a.meanmenu-reveal {
-  display: none;
-}
-
 .mean-container .mean-nav {
   background: none;
-  margin-top: 0;
+  margin-top: 44px;
 }
 
 .mean-container .mean-bar {
@@ -2320,12 +2316,19 @@ input.main-search-input::placeholder {
   background: none;
 }
 
+.mean-container a.meanmenu-reveal {
+  color: #212121;
+}
+
+.mean-container a.meanmenu-reveal span {
+  background: #212121;
+}
+
 .mean-container .mean-nav > ul {
   padding: 0;
   margin: 0;
   width: 100%;
   list-style-type: none;
-  display: block !important;
 }
 .mean-container .mean-nav > ul .homemenu {
   position: relative;
@@ -2403,10 +2406,6 @@ input.main-search-input::placeholder {
   border: none;
   font-size: 18px;
   padding: 10px 20%;
-}
-
-.mean-container a.meanmenu-reveal {
-  display: none !important;
 }
 
 .mean-container .mean-nav ul li a {
