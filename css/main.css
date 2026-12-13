@@ -9443,17 +9443,13 @@ input.main-search-input::placeholder {
 .testimonial-wrapper .testimonial-items .swiper-slide.swiper-slide-active .client-image-item::before {
   position: absolute;
   bottom: 35px;
-  left: 2px;
+  left: 50%;
   content: "";
   background-color: var(--theme3);
   height: 120px;
   width: 90px;
   border-radius: 7px;
-}
-@media (max-width: 767px) {
-  .testimonial-wrapper .testimonial-items .swiper-slide.swiper-slide-active .client-image-item::before {
-    left: 28px;
-  }
+  transform: translateX(-50%);
 }
 .testimonial-wrapper.style-2 {
   margin-bottom: -34px;

@@ -367,9 +367,6 @@
             loop: true,
             spaceBetween: 10,
             slidesPerView: 3,
-            freeMode: true,
-            watchSlidesProgress: true,
-            autoplay:true,
             grabCursor: true,
             centeredSlides: true,
         });
@@ -383,8 +380,18 @@
             spaceBetween: 0,
         });
 
-        testimonialContentSlider.controller.control = testimonialImageSlider;
-        testimonialImageSlider.controller.control = testimonialContentSlider;
+        testimonialContentSlider.on("slideChange", function() {
+            testimonialImageSlider.slideToLoop(testimonialContentSlider.realIndex);
+        });
+        testimonialImageSlider.on("click", function(slider) {
+            if (slider.clickedSlide) {
+                const clickedIndex = Number(slider.clickedSlide.dataset.swiperSlideIndex);
+                if (Number.isInteger(clickedIndex)) {
+                    testimonialContentSlider.slideToLoop(clickedIndex);
+                }
+            }
+        });
+        testimonialImageSlider.slideToLoop(testimonialContentSlider.realIndex, 0);
 
         function updateTestimonialAutoplay() {
             if (!testimonialContentSlider.el || !testimonialImageSlider.el) {
@@ -393,13 +400,11 @@
 
             // Keep reviews still on phones so the text stays readable.
             const shouldAutoplay = window.innerWidth > 767;
-            [testimonialContentSlider, testimonialImageSlider].forEach(function(slider) {
-                if (shouldAutoplay && !slider.autoplay.running) {
-                    slider.autoplay.start();
-                } else if (!shouldAutoplay && slider.autoplay.running) {
-                    slider.autoplay.stop();
-                }
-            });
+            if (shouldAutoplay && !testimonialContentSlider.autoplay.running) {
+                testimonialContentSlider.autoplay.start();
+            } else if (!shouldAutoplay && testimonialContentSlider.autoplay.running) {
+                testimonialContentSlider.autoplay.stop();
+            }
         }
 
         $(window).on("resize", updateTestimonialAutoplay);
