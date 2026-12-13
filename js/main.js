@@ -34,13 +34,16 @@
 
         //>> Sticky Header Js Start <<//
 
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 250) {
+        function updateStickyHeader() {
+            if (window.innerWidth > 991 && $(window).scrollTop() > 250) {
                 $("#header-sticky").addClass("sticky");
             } else {
                 $("#header-sticky").removeClass("sticky");
             }
-        });
+        }
+
+        $(window).on("scroll resize", updateStickyHeader);
+        updateStickyHeader();
 
          //>> Hero Slider Start <<//
          const sliderActive1 = ".hero-slider";
@@ -373,13 +376,34 @@
 
         const testimonialContentSlider = new Swiper(".testimonial-content-slider", {
             speed: 1000,
-            loop: "true",
+            loop: true,
             autoplay:true,
-            centeredSlides: true,
+            slidesPerView: 1,
+            centeredSlides: false,
+            spaceBetween: 0,
         });
 
         testimonialContentSlider.controller.control = testimonialImageSlider;
         testimonialImageSlider.controller.control = testimonialContentSlider;
+
+        function updateTestimonialAutoplay() {
+            if (!testimonialContentSlider.el || !testimonialImageSlider.el) {
+                return;
+            }
+
+            // Keep reviews still on phones so the text stays readable.
+            const shouldAutoplay = window.innerWidth > 767;
+            [testimonialContentSlider, testimonialImageSlider].forEach(function(slider) {
+                if (shouldAutoplay && !slider.autoplay.running) {
+                    slider.autoplay.start();
+                } else if (!shouldAutoplay && slider.autoplay.running) {
+                    slider.autoplay.stop();
+                }
+            });
+        }
+
+        $(window).on("resize", updateTestimonialAutoplay);
+        updateTestimonialAutoplay();
 
 
         const testimonialContentSlider2 = new Swiper(".testimonial-content-slider-2", {

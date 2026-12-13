@@ -47,6 +47,11 @@
     .testimonial-wrapper .testimonial-items .client-img { background: #fff; color: #D12525; font-family: "Barlow Condensed", sans-serif; font-size: 36px; font-weight: 700; line-height: 70px; text-align: center; }
     .testimonial-wrapper .testimonial-items .swiper-slide.swiper-slide-active .client-img { background: #FFB936; color: #212121; }
     .testimonial-wrapper .testimonial-items .testimonial-content h3 { text-transform: uppercase; }
+    @media (max-width: 767px) {
+      .testimonial-wrapper.style-2 .testimonial-content-slider { width: 100%; overflow: hidden; }
+      .testimonial-wrapper.style-2 .testimonial-content h3 { font-size: 20px; line-height: 1.35; text-transform: none; }
+    }
+    .button-icon .delivery-icon { display: block; width: 20px; height: 20px; fill: currentColor; }
     .about-section { position: relative; background: #fff; }
     .about-image img { max-width: 100%; }
     .about-section .burger-shape { position: absolute; left: 3%; bottom: 8%; }
@@ -75,7 +80,7 @@
     .site-credit a { color: #8a8a8a; text-decoration: underline; }
     .footer-logo { width: 100px; height: 100px; }
     .footer-address-text b { font-weight: 500; color: #D12525; }
-    .footer-address-text .address_a i { margin-right: 12px; width: 8px; color: #5c5c5b; }
+    .footer-address-text .address_a .contact-icon { display: inline-block; width: 14px; height: 14px; margin-right: 12px; fill: currentColor; vertical-align: -2px; }
     .reviews-note { margin-top: 20px; }
 
     @media (max-width: 767px) {

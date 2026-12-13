@@ -2615,7 +2615,6 @@ input.main-search-input::placeholder {
   content: "";
   width: 83px;
   height: 75px;
-  background-image: url("../../assets/img/icon/icon.png");
   background-repeat: no-repeat;
   background-position: center;
   z-index: 9;
@@ -3451,7 +3450,6 @@ input.main-search-input::placeholder {
   visibility: hidden;
   opacity: 0;
   transition: all 0.3s ease-in-out;
-  background-image: url("../../assets/img/shape/catagory-card-shape.jpg");
   border-radius: 14px;
   z-index: 9;
 }
@@ -5225,22 +5223,18 @@ input.main-search-input::placeholder {
   transition: all 0.4s ease-in-out;
 }
 
-.scroll-up::after {
+.scroll-up .scroll-arrow {
   position: absolute;
-  font-family: "Font Awesome 5 Pro";
-  content: "\f176";
-  text-align: center;
-  line-height: 50px;
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--theme2);
-  left: 0;
-  top: 0;
-  height: 50px;
+  inset: 0;
   width: 50px;
-  cursor: pointer;
-  display: block;
+  height: 50px;
+  fill: none;
+  stroke: var(--theme2);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   z-index: 1;
+  pointer-events: none;
   transition: all 0.4s ease-in-out;
 }
 
@@ -9418,11 +9412,9 @@ input.main-search-input::placeholder {
 }
 .testimonial-wrapper .testimonial-items .testimonial-content .star {
   margin-top: 15px;
-}
-.testimonial-wrapper .testimonial-items .testimonial-content .star span {
   font-size: 14px;
   color: var(--theme3);
-  transition: all 0.4s ease-in-out;
+  letter-spacing: 2px;
 }
 .testimonial-wrapper .testimonial-items .testimonial-image-slider {
   width: 300px;
